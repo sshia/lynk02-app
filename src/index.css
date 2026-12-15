@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #070a10;
+    color: #f1f5f9;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    overscroll-behavior-y: none;
+  }
+}
+
+/* Custom sleek automotive scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+
+/* Safe area padding for Android edge-to-edge */
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top, 0px), 12px);
+}
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+}
+
+/* Range input styling for car windows & temperature controls */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(51, 65, 85, 0.85);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f97316;
+  border: 2px solid #fff;
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.7);
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.75;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 14px currentColor);
+  }
+}
+
+@keyframes flash-beacon {
+  0%, 100% {
+    opacity: 0.15;
+  }
+  25%, 75% {
+    opacity: 1;
+    filter: drop-shadow(0 0 16px #fb923c);
+  }
+  50% {
+    opacity: 0.1;
+  }
+}
+
+@keyframes engine-breathe {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-0.8px);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
+
+.animate-flash-beacon {
+  animation: flash-beacon 0.7s ease-in-out infinite;
+}
+
+.animate-engine-breathe {
+  animation: engine-breathe 0.18s ease-in-out infinite;
+}
